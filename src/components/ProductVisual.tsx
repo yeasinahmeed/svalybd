@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Baby,
   Backpack,
@@ -10,6 +10,7 @@ import {
   Sparkles,
   Watch,
 } from 'lucide-react';
+import { resolveAssetUrl } from '../data/catalog.ts';
 
 interface ProductVisualProps {
   imageUrl?: string;
@@ -123,12 +124,17 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   alt,
   className = '',
 }) => {
+  const resolvedUrl = resolveAssetUrl(imageUrl);
   const [failed, setFailed] = useState(false);
 
-  if (imageUrl && !failed) {
+  useEffect(() => {
+    setFailed(false);
+  }, [resolvedUrl]);
+
+  if (resolvedUrl && !failed) {
     return (
       <img
-        src={imageUrl}
+        src={resolvedUrl}
         alt={alt}
         referrerPolicy="no-referrer"
         loading="lazy"

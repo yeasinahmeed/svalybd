@@ -1,6 +1,28 @@
 import type { Category, Coupon, Product, StoreSettings } from '../types/ecommerce.ts';
+import heroFlagshipImg from '../assets/images/hero_svaly_flagship_1797503169557.jpg';
+import wirelessAudioImg from '../assets/images/product_wireless_audio_1797503169987.jpg';
+import smartwatchProImg from '../assets/images/product_smartwatch_pro_1797503170978.jpg';
+import cottonPanjabiImg from '../assets/images/product_cotton_panjabi_1797503171253.jpg';
+import jamdaniSareeImg from '../assets/images/product_jamdani_saree_1797503172005.jpg';
+import espressoHomeImg from '../assets/images/product_espresso_home_1797503172192.jpg';
 
-export const HERO_IMAGE_URL = '/src/assets/images/hero_svaly_flagship_1797503169557.jpg';
+const BUNDLED_IMAGE_MAP: Record<string, string> = {
+  '/src/assets/images/hero_svaly_flagship_1797503169557.jpg': heroFlagshipImg,
+  '/src/assets/images/product_wireless_audio_1797503169987.jpg': wirelessAudioImg,
+  '/src/assets/images/product_smartwatch_pro_1797503170978.jpg': smartwatchProImg,
+  '/src/assets/images/product_cotton_panjabi_1797503171253.jpg': cottonPanjabiImg,
+  '/src/assets/images/product_jamdani_saree_1797503172005.jpg': jamdaniSareeImg,
+  '/src/assets/images/product_espresso_home_1797503172192.jpg': espressoHomeImg,
+};
+
+export function resolveAssetUrl(url?: string): string {
+  if (!url) return '';
+  if (BUNDLED_IMAGE_MAP[url]) return BUNDLED_IMAGE_MAP[url];
+  if (url.startsWith('/src/')) return `.${url}`;
+  return url;
+}
+
+export const HERO_IMAGE_URL = heroFlagshipImg;
 
 export const DEFAULT_SETTINGS: StoreSettings = {
   announcementEn: 'Free delivery across Bangladesh on orders over ৳2,500 · Use code SVALY10 for 10% off',
@@ -136,7 +158,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       '42dB hybrid active noise cancellation with 45-hour USB-C fast-charge battery, dual-device multipoint Bluetooth 5.4, and acoustic memory-foam ear cushions tailored for long Dhaka commutes and studio focus.',
     descriptionBn:
       '৪২ ডেসিবেল হাইব্রিড নয়েজ ক্যান্সেলেশন, ৪৫ ঘণ্টার ব্যাটারি ব্যাকআপ এবং ব্লুটুথ ৫.৪ সহ প্রিমিয়াম স্টুডিও হেডফোন।',
-    imageUrl: '/src/assets/images/product_wireless_audio_1797503169987.jpg',
+    imageUrl: wirelessAudioImg,
     illustrationKey: 'headphones',
     deliveryDays: '24–48 hrs in Dhaka',
     active: true,
@@ -168,7 +190,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'Grade-5 brushed titanium chassis with sapphire crystal 1.96" LTPO AMOLED display, dual-band GPS, 5ATM water resistance, Bluetooth calling, and 12-day endurance.',
     descriptionBn:
       'ব্রাশড টাইটানিয়াম বডি, অ্যামোলেড ডিসপ্লে, ব্লুটুথ কলিং ও ১২ দিনের ব্যাটারি লাইফসহ ফ্ল্যাগশিপ স্মার্টওয়াচ।',
-    imageUrl: '/src/assets/images/product_smartwatch_pro_1797503170978.jpg',
+    imageUrl: smartwatchProImg,
     illustrationKey: 'smartwatch',
     deliveryDays: '24–48 hrs in Dhaka',
     active: true,
@@ -200,7 +222,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'Woven from 100% breathable Bangladeshi combed cotton with delicate tonal Resham collar embroidery and mother-of-pearl buttons. Ideal for festive occasions and warm tropical evenings.',
     descriptionBn:
       '১০০% প্রিমিয়াম কম্বেড কটন এবং সূক্ষ্ম কলার এমব্রয়ডারিসহ আরামদায়ক ও আধুনিক ফিটের পাঞ্জাবি।',
-    imageUrl: '/src/assets/images/product_cotton_panjabi_1797503171253.jpg',
+    imageUrl: cottonPanjabiImg,
     illustrationKey: 'panjabi',
     deliveryDays: '1–3 Days Nationwide',
     active: true,
@@ -232,7 +254,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'Authentic 84-count cotton muslin handwoven over 22 days by master weavers in Rupganj, Narayanganj. Features intricate golden geometric Terchi motifs and heritage pallu detailing.',
     descriptionBn:
       'নারায়ণগঞ্জের রূপগঞ্জের কারিগরদের হাতে বোনা ৮৪ কাউন্টের আসল ঢাকাই জামদানি শাড়ি।',
-    imageUrl: '/src/assets/images/product_jamdani_saree_1797503172005.jpg',
+    imageUrl: jamdaniSareeImg,
     illustrationKey: 'jamdani',
     deliveryDays: '1–2 Days Insured Delivery',
     active: true,
@@ -264,7 +286,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'Compact Italian-pump 15-bar espresso extractor with walnut-handle 58mm portafilter, analog pressure gauge, and commercial micro-foam steam wand designed for 220V Bangladesh sockets.',
     descriptionBn:
       '১৫-বার প্রেসার গেজ, ওয়ালনাট পোর্টাফিল্টার এবং মিল্ক ফোম স্টিম ওয়ান্ডসহ আধুনিক হোম এসপ্রেসো মেশিন।',
-    imageUrl: '/src/assets/images/product_espresso_home_1797503172192.jpg',
+    imageUrl: espressoHomeImg,
     illustrationKey: 'espresso',
     deliveryDays: '2–3 Days Nationwide',
     active: true,
