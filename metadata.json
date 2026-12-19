@@ -1,0 +1,6 @@
+{
+  "name": "SVALY — Bangladesh Online Marketplace",
+  "description": "Shop curated electronics, Bangladeshi fashion, home living, beauty, and groceries with BDT pricing, bKash, Nagad, SSLCommerz, and Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
